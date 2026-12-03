@@ -24,3 +24,4 @@ npm run dev
 |---|---|---|
 | 01 | button | Focus Timer Button |
 | 01 | card | Habit Streak Card |
+| 09 | input | Box Model Inspector |
