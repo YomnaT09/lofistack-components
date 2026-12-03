@@ -15,6 +15,7 @@ import RobotBand from "@/showcase/robot-band";
 import ThermometerRating from "@/showcase/thermometer-rating";
 import InkBlotMaker from "@/showcase/ink-blot-maker";
 import SkillSphere from "@/showcase/skill-sphere";
+import BoxModelInspector from "@/showcase/box-model-inspector";
 
 export type ComponentType_ =
   | "button" | "form" | "card" | "modal" | "navbar"
@@ -950,6 +951,64 @@ export default function Skills() {
         { emoji: "☕", name: "Coffee", category: "Life", level: 100 },
       ]}
       onSelect={(skill) => console.log(skill?.name)}
+    />
+  );
+}`,
+  },
+  {
+    slug: "box-model-inspector",
+    name: "Box Model Inspector",
+    type: "input",
+    week: 9,
+    description: "A DevTools style box model diagram you can drag: change margin, border, padding and width, watch a real button update live in X-ray colours, and copy the CSS.",
+    Component: BoxModelInspector,
+    previewWidth: 780,
+    previewScale: 0.4,
+    date: "2026-12-03",
+    summary:
+      "A small learning tool that looks like the box model panel in Chrome DevTools, but every number is a handle. Drag a number left or right (or focus it and use the arrow keys) and that side of the margin, border or padding changes. Next to it a real button is styled with those exact values. In X-ray view it is painted in the DevTools colours, so you can see the orange margin, yellow border, green padding and blue content around the text; switch to Real look to see the plain button. Flip between content-box and border-box and the note under the diagram does the maths for you, so you can see why width: 160px is not always 160px wide. The CSS block updates live with shorthand values and can be copied.",
+    features: [
+      "Nested margin, border, padding and content boxes in DevTools colours, with a number on every side",
+      "Drag any number sideways to change it, or use arrow keys (Shift for steps of 10)",
+      "Change all 4 sides together, or each side on its own",
+      "Live preview of a real element with X-ray colours (margin, border, padding, content) or the real look",
+      "content-box and border-box switch with a note that adds up the real width and the space it takes",
+      "Hover a layer to highlight it and read what it does",
+      "Generated CSS with smart shorthand (1, 2 or 4 values) and a Copy button",
+      "Reset button, soft ticks while dragging (Web Audio), keyboard and touch friendly, reduced motion support",
+    ],
+    howToUse: [
+      "Drag a number in the diagram left or right, or click it and use the arrow keys.",
+      "Switch to Each side to change one side only.",
+      "Toggle content-box and border-box and read the note under the diagram.",
+      "Use X-ray and Real look to compare, then press Copy for the CSS.",
+    ],
+    tech: ["React", "TypeScript", "CSS box model", "Pointer Events", "Clipboard API", "Web Audio API"],
+    props: [
+      { name: "label", type: "string", default: '"Subscribe"', description: "Text inside the live element." },
+      { name: "selector", type: "string", default: '".subscribe"', description: "Class name used in the generated CSS." },
+      { name: "defaultMargin", type: "[number, number, number, number]", default: "[16, 16, 16, 16]", description: "Margin at the start: top, right, bottom, left." },
+      { name: "defaultBorder", type: "[number, number, number, number]", default: "[3, 3, 3, 3]", description: "Border width at the start." },
+      { name: "defaultPadding", type: "[number, number, number, number]", default: "[12, 28, 12, 28]", description: "Padding at the start." },
+      { name: "defaultWidth", type: "number", default: "160", description: "Width in px (20 to 320)." },
+      { name: "defaultHeight", type: "number", default: "24", description: "Line height of the content in px." },
+      { name: "defaultBoxSizing", type: '"content-box" | "border-box"', default: '"content-box"', description: "box-sizing at the start." },
+      { name: "defaultView", type: '"xray" | "real"', default: '"xray"', description: "Preview in DevTools colours or the real look." },
+      { name: "linkSides", type: "boolean", default: "true", description: "Change all 4 sides of a layer together at the start." },
+      { name: "sound", type: "boolean", default: "true", description: "Soft ticks while dragging." },
+      { name: "onChange", type: "(css: BoxModelCss) => void", default: "undefined", description: "Called with width, lineHeight, margin, border, padding and boxSizing on every change." },
+      { name: "className", type: "string", default: '""', description: "Extra class on the wrapper." },
+    ],
+    usage: `import BoxModelInspector from "@/showcase/box-model-inspector";
+
+export default function Example() {
+  return (
+    <BoxModelInspector
+      label="Buy now"
+      selector=".buy-button"
+      defaultPadding={[10, 24, 10, 24]}
+      defaultBoxSizing="border-box"
+      onChange={(css) => console.log(css.padding)}
     />
   );
 }`,
