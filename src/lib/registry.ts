@@ -16,6 +16,7 @@ import ThermometerRating from "@/showcase/thermometer-rating";
 import InkBlotMaker from "@/showcase/ink-blot-maker";
 import SkillSphere from "@/showcase/skill-sphere";
 import BoxModelInspector from "@/showcase/box-model-inspector";
+import LedSpinnerPro from "@/showcase/led-spinner-pro";
 
 export type ComponentType_ =
   | "button" | "form" | "card" | "modal" | "navbar"
@@ -1009,6 +1010,63 @@ export default function Example() {
       defaultPadding={[10, 24, 10, 24]}
       defaultBoxSizing="border-box"
       onChange={(css) => console.log(css.padding)}
+    />
+  );
+}`,
+  },
+  {
+    slug: "led-spinner-pro",
+    name: "LED Spinner Pro",
+    type: "loader",
+    week: 9,
+    description: "A realistic 3D fidget spinner with LEDs. Flick it and the light trails draw your text, a live clock, a beat equalizer or the RPM in the air.",
+    Component: LedSpinnerPro,
+    previewWidth: 640,
+    previewScale: 0.5,
+    date: "2026-12-07",
+    summary:
+      "A black metal fidget spinner built in three.js, with real reflections, soft shadows and three LEDs on its arms. Drag sideways to flick it (or turn the motor on) and the LEDs leave glowing trails that light up the floor. Once it is spinning fast enough the LEDs act like a persistence of vision display: a dot matrix picture appears in the air above it. There are four modes. Text shows your own message and scrolls it if it is long. Clock draws a live analog or digital clock. Beat plays a small lofi drum loop, flashes the LEDs on every kick, changes colour each bar and shows a live equalizer. Speed shows the RPM, turns the LEDs from green to red as it speeds up, and throws sparks in overdrive. The spinner slows down with real friction and hums with its speed.",
+    features: [
+      "Realistic 3D spinner: metal body with clearcoat, steel bearings with balls, environment reflections and soft shadows",
+      "Flick by dragging sideways (mouse or touch), a Flick button, or a Motor that keeps it spinning",
+      "LED light trails whose length follows the speed, and LED light that reflects on the floor",
+      "Dot matrix POV display that fades in at speed",
+      "Text mode with your own message (up to 16 characters, long text scrolls)",
+      "Clock mode with live analog or digital face",
+      "Beat mode with a Web Audio lofi loop, kick flashes, colour per bar and a live equalizer",
+      "Speed mode with RPM readout, green to red colour and overdrive sparks",
+      "Friction physics, speed based hum, pauses rendering when off screen, cleans up WebGL and audio on unmount",
+    ],
+    howToUse: [
+      "Drag sideways across the spinner fast to flick it, or press Motor on.",
+      "Pick a mode with the tabs at the top: Text, Clock, Beat or Speed.",
+      "In Text mode type your own message in the box.",
+      "In Clock mode switch between Analog and Digital.",
+      "Keep the sound on for the hum and the Beat mode music.",
+    ],
+    tech: ["React", "TypeScript", "three.js", "WebGL", "Canvas 2D", "Web Audio API", "Pointer Events"],
+    props: [
+      { name: "text", type: "string", default: '"LOFI STACK"', description: "Message drawn in Text mode (up to 16 characters)." },
+      { name: "defaultMode", type: '"text" | "clock" | "beat" | "speed"', default: '"text"', description: "Mode at the start." },
+      { name: "defaultFace", type: '"analog" | "digital"', default: '"analog"', description: "Clock face at the start." },
+      { name: "editable", type: "boolean", default: "true", description: "Show the text box in Text mode." },
+      { name: "autoMotor", type: "boolean", default: "false", description: "Start with the motor running (off when the visitor prefers reduced motion)." },
+      { name: "height", type: "number", default: "380", description: "Height of the 3D stage in px." },
+      { name: "sound", type: "boolean", default: "true", description: "Hum and the Beat mode music (Web Audio)." },
+      { name: "overdriveRpm", type: "number", default: "450", description: "RPM where Speed mode turns red and throws sparks." },
+      { name: "onModeChange", type: "(mode: LedMode) => void", default: "undefined", description: "Called when the mode changes." },
+      { name: "onSpeedChange", type: "(rpm: number) => void", default: "undefined", description: "Called about 4 times a second with the RPM." },
+      { name: "className", type: "string", default: '""', description: "Extra class on the wrapper." },
+    ],
+    usage: `import LedSpinnerPro from "@/showcase/led-spinner-pro";
+
+export default function Example() {
+  return (
+    <LedSpinnerPro
+      text="HELLO"
+      defaultMode="clock"
+      autoMotor
+      onSpeedChange={(rpm) => console.log(rpm)}
     />
   );
 }`,
