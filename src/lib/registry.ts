@@ -17,6 +17,7 @@ import InkBlotMaker from "@/showcase/ink-blot-maker";
 import SkillSphere from "@/showcase/skill-sphere";
 import BoxModelInspector from "@/showcase/box-model-inspector";
 import LedSpinnerPro from "@/showcase/led-spinner-pro";
+import PipeFlowGarden from "@/showcase/pipe-flow-garden";
 
 export type ComponentType_ =
   | "button" | "form" | "card" | "modal" | "navbar"
@@ -1059,6 +1060,7 @@ export default function Example() {
       { name: "className", type: "string", default: '""', description: "Extra class on the wrapper." },
     ],
     usage: `import LedSpinnerPro from "@/showcase/led-spinner-pro";
+import PipeFlowGarden from "@/showcase/pipe-flow-garden";
 
 export default function Example() {
   return (
@@ -1067,6 +1069,56 @@ export default function Example() {
       defaultMode="clock"
       autoMotor
       onSpeedChange={(rpm) => console.log(rpm)}
+    />
+  );
+}`,
+  },
+  {
+    slug: "pipe-flow-garden",
+    name: "Pipe Flow Garden",
+    type: "section",
+    week: 10,
+    description: "A 50 level pipe puzzle. Turn the pipes so water runs from the tap to the plants and watch the flowers bloom.",
+    Component: PipeFlowGarden,
+    previewWidth: 600,
+    previewScale: 0.45,
+    date: "2026-12-21",
+    summary:
+      "A cozy puzzle game in three worlds: a garden, a rooftop and a night garden. Tap a pipe to turn it. As soon as pipes join up, water fills them from the tap and keeps flowing inside, so you can always see how far it gets. When the water reaches a pot, the plant grows and a flower opens. Level 1 is a tiny 3 by 3 board with only a few pipes. Every few levels something new arrives: bigger boards, decoy pipes you do not need, T pipes, two pots and then three, up to an 8 by 8 board at level 50. Every level is fixed, so everyone gets the same board, and every board is built from a real path, so it can always be solved.",
+    features: [
+      "50 levels in 3 worlds, from a 3 by 3 board with a few pipes to an 8 by 8 board with three pots",
+      "Level map with stars and locks; each level opens after the one before it",
+      "Water fills joined pipes live, tile by tile, with a flowing shine inside the pipe",
+      "Plants grow and flowers bloom when water reaches them; open pipe ends drip to show a leak",
+      "3 stars for solving within the turn limit without hints; stars are saved in the browser",
+      "Undo, Hint (a wrong pipe blinks) and Restart; right click turns a pipe back",
+      "Seeded level generator: same level number always gives the same board, and it is always solvable",
+      "Keyboard play (Tab to a pipe, Enter or Space to turn), soft Web Audio clicks and water sound, reduced motion support",
+    ],
+    howToUse: [
+      "Tap a pipe to turn it a quarter turn.",
+      "Join the pipes from the red tap on the left to the pot on the right.",
+      "Water shows how far the path reaches. Keep turning until the flower blooms.",
+      "Use Map to pick a level, Undo to step back and Hint if you are stuck.",
+    ],
+    tech: ["React", "TypeScript", "SVG", "CSS transitions", "Web Audio API", "localStorage"],
+    props: [
+      { name: "startLevel", type: "number", default: "1", description: "Level to open first (1 to 50)." },
+      { name: "startOnMap", type: "boolean", default: "false", description: "Open on the level map." },
+      { name: "unlockAll", type: "boolean", default: "false", description: "Unlock every level from the start." },
+      { name: "showUnlockSwitch", type: "boolean", default: "true", description: "Show the Unlock all switch on the map." },
+      { name: "sound", type: "boolean", default: "true", description: "Click and water sounds (Web Audio)." },
+      { name: "storageKey", type: "string", default: '"pipe-flow-garden-stars"', description: "localStorage key for stars. Empty string saves nothing." },
+      { name: "onLevelComplete", type: "(level: number, stars: number) => void", default: "undefined", description: "Called when a level is solved." },
+      { name: "className", type: "string", default: '""', description: "Extra class on the wrapper." },
+    ],
+    usage: `import PipeFlowGarden from "@/showcase/pipe-flow-garden";
+
+export default function Example() {
+  return (
+    <PipeFlowGarden
+      startLevel={1}
+      onLevelComplete={(level, stars) => console.log(level, stars)}
     />
   );
 }`,
